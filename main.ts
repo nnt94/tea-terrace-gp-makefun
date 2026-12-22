@@ -36,6 +36,12 @@ function copyTree(from: string, to: string): number {
 mkdirSync(out, { recursive: true });
 const gameFiles = copyTree(join(here, 'game'), join(out, 'game'));
 const shotFiles = copyTree(join(here, 'screenshots'), join(out, 'screenshots'));
+// Revision pass: the judge reads the cover first, so refuse to hand in a
+// dossier whose screenshot set is short instead of failing silently later.
+if (shotFiles < 3 || shotFiles > 4) {
+  console.error(`tea-terrace-gp: expected 3-4 screenshots, found ${shotFiles}`);
+  process.exitCode = 1;
+}
 
 // The scorer's caps: only text_max_bytes shapes the dossier bytes; the rest
 // refuse an entry the scorer would refuse (more than 4 screenshots or one
